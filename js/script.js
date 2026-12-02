@@ -1,5 +1,32 @@
+const menuToggle = document.querySelector('#menu-toggle');
+const mainMenu = document.querySelector('#menu-principal');
+
+menuToggle?.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  mainMenu?.classList.toggle('hidden', isOpen);
+  menuToggle.querySelector('span').textContent = isOpen ? '☰' : '×';
+});
+
+mainMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    mainMenu.classList.add('hidden');
+    const icon = menuToggle?.querySelector('span');
+    if (icon) icon.textContent = '☰';
+  });
+});
+
 const filterButtons = document.querySelectorAll('[data-filter]');
 const projects = document.querySelectorAll('[data-category]');
+
+document.querySelectorAll('[data-filter-count]').forEach((counter) => {
+  const category = counter.dataset.filterCount;
+  const total = category === 'todos'
+    ? projects.length
+    : [...projects].filter((project) => project.dataset.category === category).length;
+  counter.textContent = String(total).padStart(2, '0');
+});
 
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
